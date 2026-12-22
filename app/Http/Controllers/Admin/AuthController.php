@@ -79,6 +79,8 @@ class AuthController extends Controller
 
     public function usergateSso(Request $request)
     {
+        abort_unless(config('usergate.enabled'), 404);
+
         $request->validate([
             'access_token' => ['required', 'string'],
         ]);
@@ -114,7 +116,7 @@ class AuthController extends Controller
     {
         $accessToken = UserGateSession::accessToken();
 
-        if ($accessToken) {
+        if (config('usergate.enabled') && $accessToken) {
             $this->usergate->logout($accessToken);
         }
 

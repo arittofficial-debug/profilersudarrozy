@@ -56,7 +56,9 @@ Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
 // Admin Auth (Guest)
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.submit')
+        ->middleware('throttle:10,1');
     Route::post('/usergate/sso', [AuthController::class, 'usergateSso'])
         ->name('usergate.sso')
         ->middleware('throttle:10,1');

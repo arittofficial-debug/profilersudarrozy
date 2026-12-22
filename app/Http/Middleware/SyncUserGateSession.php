@@ -14,6 +14,10 @@ class SyncUserGateSession
 {
     public function handle(Request $request, Closure $next)
     {
+        if (! config('usergate.enabled')) {
+            return $next($request);
+        }
+
         $user = $request->user();
 
         if (! $user || ! $user->usergate_id || UserGateSession::isStateless()) {
